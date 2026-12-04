@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import type { Habit, HabitKind, Weekday } from '../types'
 import { WEEKDAY_LABELS } from '../lib/dates'
@@ -10,6 +10,7 @@ const WEEKDAYS: Weekday[] = [0, 1, 2, 3, 4, 5, 6]
 const LABEL = 'mb-1 block font-mono text-xs uppercase tracking-wider text-muted'
 const INPUT = 'mb-4 w-full rounded-lg border border-hairline bg-ink px-3 py-2 text-paper placeholder:text-muted focus:border-muted focus:outline-none'
 const OPTIONAL = <span className="normal-case text-muted/70">(optional)</span>
+const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
 
 interface HabitFormProps {
   initial?: Habit
@@ -37,6 +38,7 @@ export function HabitForm({ initial, stackableHabits, onSave, onDelete, onClose 
   const [consequence, setConsequence] = useState(initial?.consequence ?? '')
   const [witness, setWitness] = useState(initial?.witness ?? '')
   const isBreak = kind === 'break'
+  const formRef = useRef<HTMLFormElement>(null)
 
   const toggleDay = (day: Weekday) => {
     setActiveDays((prev) => (prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]))
@@ -72,15 +74,44 @@ export function HabitForm({ initial, stackableHabits, onSave, onDelete, onClose 
     onClose()
   }
 
+  // Return focus to whatever opened the form, however it closes. Read during the first render,
+  // because autoFocus on the name field moves focus before effects run.
+  const [opener] = useState(() => document.activeElement as HTMLElement | null);
+  useEffect(() => () => opener?.focus(), [opener]);
+
+  // Escape closes; Tab and Shift+Tab stay inside the form.
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      onClose();
+      return;
+    }
+    if (e.key !== 'Tab' || !formRef.current) return;
+
+    const items = [...formRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
   return (
-    <div className="fixed inset-0 z-20 flex items-end justify-center bg-black/60 sm:items-center">
+    <div onKeyDown={handleKeyDown} className="fixed inset-0 z-20 flex items-end justify-center bg-black/60 sm:items-center">
       <form
+        ref={formRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="habit-form-title"
         onSubmit={handleSubmit}
         noValidate
         className="max-h-[90dvh] w-full max-w-sm overflow-y-auto rounded-t-2xl border border-hairline bg-surface-raised p-6 sm:rounded-2xl"
       >
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-display text-xl text-paper">{initial ? 'Edit habit' : 'New habit'}</h2>
+          <h2 id="habit-form-title" className="font-display text-xl text-paper">{initial ? 'Edit habit' : 'New habit'}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="text-muted hover:text-paper">
             <X size={20} />
           </button>
