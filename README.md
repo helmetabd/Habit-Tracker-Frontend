@@ -1,75 +1,100 @@
-# Habit Tracker — a habit tracker PWA
+# Habit Tracker: frontend
 
-A small, installable habit tracker. Everything is stored locally in your
-browser (`localStorage`) — no account, no server.
+A React PWA for the Habit Tracker. Sign in, track build and break habits, and
+see your streaks, your stats and any contract penalties you owe. Data is stored
+on the Laravel API in the backend repo, so it syncs across devices.
 
 ## Features
 
-- **Today** — a daily checklist of whatever habits are scheduled for today.
-- **Ledger** — a grid of every habit against the last 28 days, tap any cell
-  (past or present) to toggle it. Good for backfilling a day you forgot to log.
-- **Stats** — a 7-day completion chart, plus current streak, best streak, and
-  30-day completion rate per habit.
-- **Scheduling** — habits can run daily or on specific days of the week.
-- **Reminders** — optional per-habit time-of-day reminder using browser
-  notifications. This only fires while the app/tab is open (browsers don't
-  allow silent background wake-ups without a push server) — good enough for
-  an app kept open or installed as a PWA.
-- **Installable** — has a manifest + service worker, so it can be "Added to
-  Home Screen" / installed like a native app, and works offline after first load.
+- **Today**: a checklist of the habits scheduled for today. Tap a build habit to
+  complete it. Tap a break habit to log a slip, which asks you to confirm first.
+- **Owed**: missed days that are still unpaid, from the habits with a contract.
+  Mark a penalty paid, or pay back yesterday's missed habit.
+- **Ledger**: every habit against the last 28 days. Tap any scheduled cell, past
+  or present, to toggle it. Use it to backfill a day you forgot to log.
+- **Stats**: a 7-day chart of completions and slips, plus the current streak,
+  best streak and 30-day rate for each habit.
+- **Habit form**: build or break type, identity, stack after another habit, days
+  of the week, cue and replacement for break habits, consequence and witness, and
+  a reminder time.
+- **Reminders**: optional per-habit reminders with browser notifications. These
+  fire only while the app or tab is open, because browsers don't allow background
+  wake-ups without a push server.
+- **Installable**: a web app manifest and service worker, so it can be added to
+  the home screen. The app shell works offline after the first load. Data needs
+  the API.
+
+## Requirements
+
+- Node.js 20 or newer
+- The backend API running. See the backend README for setup.
 
 ## Run it locally
 
 ```bash
 npm install
+cp .env.example .env     # optional, the default points at http://localhost:8000/api
 npm run dev
 ```
 
-Then open the printed local URL (usually http://localhost:5173).
+Start the backend with `php artisan serve` in the backend repo, then open the
+URL that `npm run dev` prints (usually http://localhost:5173).
 
-## Build for production
+The backend allows the origins in its `FRONTEND_URLS` setting. If you run the
+frontend on another port, add that origin there.
 
-```bash
-npm run build
-npm run preview   # to sanity-check the production build locally
-```
+## Scripts
 
-The output lands in `dist/` — a static site you can host anywhere.
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type-check, then build to `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run oxlint |
+| `npm test` | Run the unit tests (vitest) |
+
+## Configuration
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `VITE_API_URL` | `http://localhost:8000/api` | Base URL of the Laravel API |
 
 ## Deploy
 
-`dist/` is a fully static site. Drag-and-drop it onto Netlify, or run:
+`dist/` is a static site. Host it anywhere that serves over HTTPS, for example
+Netlify or Vercel:
 
 ```bash
-npx vercel deploy --prod    # or
+npm run build
 npx netlify deploy --prod --dir=dist
 ```
 
-Once deployed over HTTPS, visiting it on your phone and choosing
-"Add to Home Screen" installs it as a standalone app.
+Set `VITE_API_URL` to the deployed API before building, and add the deployed
+frontend's URL to the backend's `FRONTEND_URLS`. Once it is served over HTTPS,
+you can add it to your phone's home screen.
 
 ## Project structure
 
 ```
 src/
-  types.ts                domain types (Habit, CompletionLog)
+  types.ts                  domain types (Habit, CompletionLog)
   lib/
-    dates.ts               date-key helpers, weekday scheduling
-    streaks.ts              streak + completion-rate math
-    storage.ts               localStorage read/write
-    notifications.ts          browser Notification helpers
+    api.ts                  fetch wrapper, bearer token, ApiError
+    dates.ts                date keys and weekday scheduling
+    streaks.ts              streak and completion-rate maths (tested)
+    debt.ts                 owed penalties derived from the log (tested)
+    notifications.ts        browser notification helpers
   hooks/
-    useHabits.ts              single source of truth: state + persistence + reminders
+    useAuth.ts              login, register, logout, session restore
+    useHabits.ts            habit state, API calls, optimistic updates, reminders
   components/
-    Header.tsx, TodayList.tsx, LedgerGrid.tsx,
-    StatsPanel.tsx, HabitForm.tsx, TabBar.tsx
-  App.tsx                    ties views together via tabs
+    AuthScreen, Header, TodayList, LedgerGrid, StatsPanel, HabitForm, TabBar
+  App.tsx                   auth gate and tabs
 ```
 
-## Notes / next steps you might want
+## Where the data lives
 
-- Data lives only in this browser. To sync across devices you'd need a
-  backend (e.g. Supabase) — the `useHabits` hook is the one place you'd swap
-  localStorage calls for API calls.
-- Reminders are best-effort (see above). For real background push
-  notifications you'd need a service-worker push subscription plus a server.
+`useHabits` is the one place that talks to the API. Changes are applied to the
+screen straight away and rolled back if the server rejects them, and the reason
+is shown in an alert. Habit history is loaded for the last 400 days, so older
+days don't show up in the ledger or the streaks.
