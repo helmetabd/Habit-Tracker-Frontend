@@ -15,8 +15,8 @@ import type { Habit } from './types'
 export default function App() {
   const { user, loading: authLoading, login, register, logout } = useAuth()
   const onUnauthorized = useCallback(() => logout(), [logout])
-  const { activeHabits, log, error, clearError, addHabit, updateHabit, deleteHabit, toggleCompletion, togglePenalty } =
-    useHabits(onUnauthorized)
+  const { activeHabits, log, loading: habitsLoading, error, clearError, addHabit, updateHabit, deleteHabit, toggleCompletion, togglePenalty } =
+    useHabits(onUnauthorized, user?.id)
 
   const [tab, setTab] = useState<Tab>('today')
   const [formOpen, setFormOpen] = useState(false)
@@ -61,7 +61,7 @@ export default function App() {
       )}
 
       <main className="flex-1 pb-4">
-        {tab === 'today' && (
+        {!habitsLoading && tab === 'today' && (
           <TodayList
             habits={activeHabits}
             log={log}
@@ -71,7 +71,7 @@ export default function App() {
             onAddHabit={openNewHabitForm}
           />
         )}
-        {tab === 'ledger' && (
+        {!habitsLoading && tab === 'ledger' && (
           <LedgerGrid
             habits={activeHabits}
             log={log}
@@ -80,7 +80,7 @@ export default function App() {
             onAddHabit={openNewHabitForm}
           />
         )}
-        {tab === 'stats' && <StatsPanel habits={activeHabits} log={log} onAddHabit={openNewHabitForm} />}
+        {!habitsLoading && tab === 'stats' && <StatsPanel habits={activeHabits} log={log} onAddHabit={openNewHabitForm} />}
       </main>
 
       <TabBar active={tab} onChange={setTab} onAddHabit={openNewHabitForm} />

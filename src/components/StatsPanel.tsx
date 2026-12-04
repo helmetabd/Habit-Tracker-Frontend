@@ -53,6 +53,9 @@ export function StatsPanel({ habits, log, onAddHabit }: StatsPanelProps) {
             Slipped
           </span>
         </p>
+        {chartData.every((d) => d.completed + d.slipped === 0) && (
+          <p className="mb-2 text-sm text-muted">No logs in the last 7 days yet</p>
+        )}
         <div className="h-40 rounded-xl border border-hairline bg-surface p-3">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData}>

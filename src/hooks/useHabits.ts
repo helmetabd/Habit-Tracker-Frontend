@@ -97,7 +97,7 @@ function messageFor(err: unknown): string {
   return 'Could not reach the server. Your change was not saved.'
 }
 
-export function useHabits(onUnauthorized: () => void) {
+export function useHabits(onUnauthorized: () => void, userId: number | undefined) {
   const [habits, setHabits] = useState<Habit[]>([])
   const [log, setLog] = useState<CompletionLog>({})
   const [loading, setLoading] = useState(true)
@@ -128,9 +128,15 @@ export function useHabits(onUnauthorized: () => void) {
     }
   }, [handleError])
 
+  // Load after login, and clear the previous user's data on logout.
   useEffect(() => {
+    if (userId === undefined) {
+      setHabits([])
+      setLog({})
+      return
+    }
     reload()
-  }, [reload])
+  }, [reload, userId])
 
   // Poll once a minute for due reminders on habits not yet completed today.
   useEffect(() => {

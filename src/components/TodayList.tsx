@@ -167,12 +167,15 @@ export function TodayList({ habits, log, onToggle, onRepay, onPayPenalty, onAddH
                   <span className="block text-xs text-muted">after "{habit.stackAfterHabitName}"</span>
                 )}
                 {habit.identity && !finished && (
-                  <span className="block text-xs text-muted">for the {habit.identity} you're becoming</span>
+                  <span className="block text-xs text-muted">{habit.identity}</span>
                 )}
               </span>
 
               {habit.kind === 'break' && slipped && (
                 <span className="whitespace-nowrap font-mono text-xs text-rose">slipped</span>
+              )}
+              {habit.kind === 'break' && !slipped && (
+                <span className="whitespace-nowrap font-mono text-xs text-muted">clean today</span>
               )}
               {!atRisk && streak.current > 0 && (
                 <span className="whitespace-nowrap font-mono text-xs text-muted">{streak.current} day streak</span>

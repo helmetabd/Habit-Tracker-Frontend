@@ -31,7 +31,7 @@ export function LedgerGrid({ habits, log, onToggleCell, onEditHabit, onAddHabit,
   return (
     <div className="overflow-x-auto px-5 py-4 sm:px-8">
       <div className="inline-block min-w-full">
-        <div className="grid gap-y-2" style={{ gridTemplateColumns: `140px repeat(${days}, 14px)` }}>
+        <div className="grid gap-y-2" style={{ gridTemplateColumns: `172px repeat(${days}, 14px)` }}>
           <div />
           {dateKeys.map((key) => {
             const day = Number(key.slice(-2))
@@ -106,7 +106,7 @@ function RowFragment({
             backgroundColor: done
               ? habit.kind === 'break' ? 'var(--color-rose)' : habit.color
               : scheduled ? 'var(--color-surface-raised)' : 'transparent',
-            border: !scheduled ? 'none' : broken ? '1px solid var(--color-rose)' : '1px solid var(--color-hairline)',
+            border: !scheduled ? 'none' : broken ? '1px solid color-mix(in srgb, var(--color-rose) 40%, transparent)' : '1px solid var(--color-hairline)',
           }}
         />
       ))}

@@ -8,7 +8,7 @@ const COLORS = ['#6b8f71', '#d8a94e', '#c1725b', '#6f8fb0', '#9b7bb0']
 const WEEKDAYS: Weekday[] = [0, 1, 2, 3, 4, 5, 6]
 
 const LABEL = 'mb-1 block text-sm text-muted'
-const INPUT = 'mb-4 w-full rounded-lg border border-hairline bg-ink px-3 py-2 text-paper placeholder:text-muted focus:border-muted focus:outline-none'
+const INPUT = 'mb-4 w-full rounded-lg border border-hairline bg-ink px-3 py-2 text-paper placeholder:text-muted/60 focus:border-muted focus:outline-none'
 const OPTIONAL = <span className="normal-case text-muted/70">(optional)</span>
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
 
