@@ -15,7 +15,7 @@ import type { Habit } from './types'
 export default function App() {
   const { user, loading: authLoading, login, register, logout } = useAuth()
   const onUnauthorized = useCallback(() => logout(), [logout])
-  const { activeHabits, log, addHabit, updateHabit, deleteHabit, toggleCompletion, togglePenalty } =
+  const { activeHabits, log, error, clearError, addHabit, updateHabit, deleteHabit, toggleCompletion, togglePenalty } =
     useHabits(onUnauthorized)
 
   const [tab, setTab] = useState<Tab>('today')
@@ -50,6 +50,15 @@ export default function App() {
         onRequestNotifications={handleRequestNotifications}
         onLogout={logout}
       />
+
+      {error && (
+        <div role="alert" className="mx-4 mt-2 flex items-center justify-between gap-3 rounded-lg border border-hairline px-3 py-2 text-sm text-rose">
+          <span>{error}</span>
+          <button type="button" onClick={clearError} aria-label="Dismiss" className="text-muted hover:text-paper">
+            ×
+          </button>
+        </div>
+      )}
 
       <main className="flex-1 pb-4">
         {tab === 'today' && (

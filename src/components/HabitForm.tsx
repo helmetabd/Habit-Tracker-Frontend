@@ -7,7 +7,7 @@ import type { NewHabitInput } from '../hooks/useHabits'
 const COLORS = ['#6b8f71', '#d8a94e', '#c1725b', '#6f8fb0', '#9b7bb0']
 const WEEKDAYS: Weekday[] = [0, 1, 2, 3, 4, 5, 6]
 
-const LABEL = 'mb-1 block font-mono text-xs uppercase tracking-wider text-muted'
+const LABEL = 'mb-1 block text-sm text-muted'
 const INPUT = 'mb-4 w-full rounded-lg border border-hairline bg-ink px-3 py-2 text-paper placeholder:text-muted focus:border-muted focus:outline-none'
 const OPTIONAL = <span className="normal-case text-muted/70">(optional)</span>
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
@@ -113,7 +113,7 @@ export function HabitForm({ initial, stackableHabits, onSave, onDelete, onClose 
         <div className="mb-5 flex items-center justify-between">
           <h2 id="habit-form-title" className="font-display text-xl text-paper">{initial ? 'Edit habit' : 'New habit'}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="text-muted hover:text-paper">
-            <X size={20} />
+            <X size={18} strokeWidth={1.5} />
           </button>
         </div>
 
@@ -125,7 +125,7 @@ export function HabitForm({ initial, stackableHabits, onSave, onDelete, onClose 
               key={k}
               aria-pressed={kind === k}
               onClick={() => setKind(k)}
-              className={`flex-1 rounded-full border border-hairline py-1.5 text-sm transition-colors ${
+              className={`flex-1 rounded-lg border border-hairline py-1.5 text-sm transition-colors ${
                 kind === k ? 'bg-moss text-ink' : 'text-muted hover:text-paper'
               }`}
             >
@@ -277,7 +277,7 @@ export function HabitForm({ initial, stackableHabits, onSave, onDelete, onClose 
         <div className="flex items-center gap-3">
           <button
             type="submit"
-            className="flex-1 rounded-full bg-moss py-2.5 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
+            className="flex-1 rounded-lg bg-moss py-2.5 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
           >
             {initial ? 'Save changes' : 'Add habit'}
           </button>
@@ -285,7 +285,7 @@ export function HabitForm({ initial, stackableHabits, onSave, onDelete, onClose 
             <button
               type="button"
               onClick={handleDelete}
-              className="rounded-full border border-hairline px-4 py-2.5 text-sm text-rose transition-colors hover:border-rose"
+              className="rounded-lg border border-hairline px-4 py-2.5 text-sm text-rose transition-colors hover:border-rose"
             >
               Delete habit
             </button>

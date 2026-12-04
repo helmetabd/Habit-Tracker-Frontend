@@ -24,7 +24,7 @@ export function TabBar({ active, onChange, onAddHabit }: TabBarProps) {
           className="flex flex-col items-center gap-1 px-4 py-1.5 text-xs"
           style={{ color: active === id ? 'var(--color-paper)' : 'var(--color-muted)' }}
         >
-          <Icon size={18} />
+          <Icon size={18} strokeWidth={1.5} />
           {label}
         </button>
       ))}
@@ -32,7 +32,7 @@ export function TabBar({ active, onChange, onAddHabit }: TabBarProps) {
         onClick={onAddHabit}
         className="flex flex-col items-center gap-1 px-4 py-1.5 text-xs text-moss sm:ml-4"
       >
-        <Plus size={18} />
+        <Plus size={18} strokeWidth={1.5} />
         Add
       </button>
     </nav>

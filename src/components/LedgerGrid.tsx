@@ -17,10 +17,10 @@ export function LedgerGrid({ habits, log, onToggleCell, onEditHabit, onAddHabit,
     return (
       <div className="flex flex-col items-center gap-3 px-5 py-16 text-center">
         <p className="font-display text-xl text-paper">Nothing to track yet</p>
-        <p className="max-w-xs text-sm text-muted">Add a habit to see its last 28 days here.</p>
+        <p className="max-w-xs text-sm text-muted">Add a habit to see its last 28 days here</p>
         <button
           onClick={onAddHabit}
-          className="mt-2 rounded-full bg-moss px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
+          className="mt-2 rounded-lg bg-moss px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
         >
           Add a habit
         </button>

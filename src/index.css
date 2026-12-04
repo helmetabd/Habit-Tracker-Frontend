@@ -10,7 +10,6 @@
   --color-muted: #a39c8f;
   --color-moss: #6b8f71;
   --color-moss-dim: #4d6b53;
-  --color-amber: #d8a94e;
   --color-rose: #c1725b;
 
   --font-display: 'Fraunces', serif;
@@ -25,12 +24,12 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-amber);
-  color: var(--color-ink);
+  background-color: var(--color-hairline);
+  color: var(--color-paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-amber);
+  outline: 2px solid var(--color-moss);
   outline-offset: 2px;
 }
 

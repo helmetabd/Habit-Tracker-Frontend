@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Flame, Plus } from 'lucide-react'
+import { Check, Plus } from 'lucide-react'
 import type { CompletionLog, Habit } from '../types'
 import { isScheduledOn, todayKey } from '../lib/dates'
 import { calculateStreak, missedYesterday } from '../lib/streaks'
@@ -34,7 +34,7 @@ export function TodayList({ habits, log, onToggle, onRepay, onPayPenalty, onAddH
   const penaltySection = penalties.length > 0 && (
     <section className="px-5 pt-4 sm:px-8">
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="font-mono text-xs uppercase tracking-wider text-rose">You owe</h3>
+        <h3 className="font-body text-sm text-rose">You owe</h3>
         {penalties.length > OWED_PREVIEW && (
           <button
             onClick={() => setShowAllOwed(!showAllOwed)}
@@ -59,7 +59,7 @@ export function TodayList({ habits, log, onToggle, onRepay, onPayPenalty, onAddH
             </span>
             <button
               onClick={() => onPayPenalty(habit.id, date)}
-              className="shrink-0 rounded-full bg-moss px-3 py-1 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
+              className="shrink-0 rounded-lg bg-moss px-3 py-1 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
             >
               I paid it
             </button>
@@ -70,7 +70,7 @@ export function TodayList({ habits, log, onToggle, onRepay, onPayPenalty, onAddH
   )
   const owedSection = owed.length > 0 && (
     <section className="px-5 pt-4 sm:px-8">
-      <h3 className="mb-2 font-mono text-xs uppercase tracking-wider text-rose">Owed from yesterday</h3>
+      <h3 className="mb-2 font-body text-sm text-rose">Owed from yesterday</h3>
       <ul className="flex flex-col gap-2">
         {owed.map((habit) => (
           <li
@@ -80,7 +80,7 @@ export function TodayList({ habits, log, onToggle, onRepay, onPayPenalty, onAddH
             <span className="font-body text-paper">{habit.name}</span>
             <button
               onClick={() => onRepay(habit.id)}
-              className="rounded-full bg-moss px-3 py-1 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
+              className="rounded-lg bg-moss px-3 py-1 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
             >
               Pay back
             </button>
@@ -95,13 +95,13 @@ export function TodayList({ habits, log, onToggle, onRepay, onPayPenalty, onAddH
       <div className="flex flex-col items-center gap-3 py-16 text-center">
         <p className="font-display text-xl text-paper">No habits yet</p>
         <p className="max-w-xs text-sm text-muted">
-          Add the first habit you want to keep — a daily one, or something scheduled for specific days.
+          Add the first habit you want to keep, daily or on set days
         </p>
         <button
           onClick={onAddHabit}
-          className="mt-2 flex items-center gap-2 rounded-full bg-moss px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
+          className="mt-2 flex items-center gap-2 rounded-lg bg-moss px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
         >
-          <Plus size={16} /> Add a habit
+          <Plus size={16} strokeWidth={1.5} /> Add a habit
         </button>
       </div>
     )
@@ -112,7 +112,7 @@ export function TodayList({ habits, log, onToggle, onRepay, onPayPenalty, onAddH
       <>
         {penaltySection}
         {owedSection}
-        <p className="py-16 text-center text-sm text-muted">Nothing scheduled for today. Enjoy the rest day.</p>
+        <p className="py-16 text-center text-sm text-muted">Nothing scheduled today. Enjoy the rest day</p>
       </>
     )
   }
@@ -175,9 +175,7 @@ export function TodayList({ habits, log, onToggle, onRepay, onPayPenalty, onAddH
                 <span className="whitespace-nowrap font-mono text-xs text-rose">slipped</span>
               )}
               {!atRisk && streak.current > 0 && (
-                <span className="flex items-center gap-1 font-mono text-xs text-amber">
-                  <Flame size={13} /> {streak.current}
-                </span>
+                <span className="whitespace-nowrap font-mono text-xs text-muted">{streak.current} day streak</span>
               )}
             </button>
           </li>

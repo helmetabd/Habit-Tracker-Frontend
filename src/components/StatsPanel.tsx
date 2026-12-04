@@ -14,10 +14,10 @@ export function StatsPanel({ habits, log, onAddHabit }: StatsPanelProps) {
     return (
       <div className="flex flex-col items-center gap-3 px-5 py-16 text-center">
         <p className="font-display text-xl text-paper">No stats yet</p>
-        <p className="max-w-xs text-sm text-muted">Stats appear once you have a habit and a few days of logs.</p>
+        <p className="max-w-xs text-sm text-muted">Stats appear once you have a habit and a few days of logs</p>
         <button
           onClick={onAddHabit}
-          className="mt-2 rounded-full bg-moss px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
+          className="mt-2 rounded-lg bg-moss px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-moss-dim hover:text-paper"
         >
           Add a habit
         </button>
@@ -42,7 +42,7 @@ export function StatsPanel({ habits, log, onAddHabit }: StatsPanelProps) {
   return (
     <div className="flex flex-col gap-6 px-5 py-4 sm:px-8">
       <div>
-        <h3 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">Last 7 days</h3>
+        <h3 className="mb-2 font-body text-sm text-muted">Last 7 days</h3>
         <p className="mb-3 flex gap-4 font-mono text-xs text-muted">
           <span className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-moss" />
@@ -83,7 +83,7 @@ export function StatsPanel({ habits, log, onAddHabit }: StatsPanelProps) {
       </div>
 
       <div>
-        <h3 className="mb-3 font-mono text-xs uppercase tracking-wider text-muted">Per habit</h3>
+        <h3 className="mb-3 font-body text-sm text-muted">Per habit</h3>
         <ul className="flex flex-col gap-2">
           {habits.map((habit) => {
             const streak = calculateStreak(habit, log)

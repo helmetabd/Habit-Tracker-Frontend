@@ -86,16 +86,31 @@ function buildLog(habits: ApiHabit[]): CompletionLog {
   return log
 }
 
+/** Message to show the user for a failed save, using the server's reason when it gave one. */
+function messageFor(err: unknown): string {
+  if (err instanceof ApiError) {
+    const firstField = Object.values(err.fieldErrors ?? {})[0]?.[0]
+    if (firstField) return firstField
+    if (err.status >= 500) return 'The server had a problem. Your change was not saved.'
+    return err.message
+  }
+  return 'Could not reach the server. Your change was not saved.'
+}
+
 export function useHabits(onUnauthorized: () => void) {
   const [habits, setHabits] = useState<Habit[]>([])
   const [log, setLog] = useState<CompletionLog>({})
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   const notifiedToday = useRef<Set<string>>(new Set())
 
   const handleError = useCallback(
     (err: unknown) => {
       if (err instanceof ApiError && err.status === 401) onUnauthorized()
-      else console.error(err)
+      else {
+        console.error(err)
+        setError(messageFor(err))
+      }
     },
     [onUnauthorized],
   )
@@ -236,5 +251,17 @@ export function useHabits(onUnauthorized: () => void) {
 
   const activeHabits = habits.filter((h) => !h.archived)
 
-  return { habits, activeHabits, log, loading, addHabit, updateHabit, deleteHabit, toggleCompletion, togglePenalty }
+  return {
+    habits,
+    activeHabits,
+    log,
+    loading,
+    error,
+    clearError: () => setError(null),
+    addHabit,
+    updateHabit,
+    deleteHabit,
+    toggleCompletion,
+    togglePenalty,
+  }
 }
